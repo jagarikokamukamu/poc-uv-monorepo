@@ -4,7 +4,10 @@ from my_lib.logic import create_message  # ライブラリからロジックを�
 
 
 # Typerアプリの初期化
-app = typer.Typer(help="My awesome UV CLI tool.")
+app = typer.Typer(
+    help="My awesome UV CLI tool.",
+    add_completion=False 
+)
 
 
 @app.command()
