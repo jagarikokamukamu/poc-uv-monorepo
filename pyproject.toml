@@ -16,3 +16,12 @@ members = [
 
 [tool.uv.sources]
 my-app = { workspace = true }
+
+[tool.ruff]
+select = ["E", "F", "I", "B", "D"]
+ignore = [
+    "D400",
+    "D415",
+    "D401",
+    "D403",
+]
