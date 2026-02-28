@@ -4,10 +4,15 @@ version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.14"
-dependencies = []
+dependencies = [
+    "my-app",
+]
 
 [tool.uv.workspace]
 members = [
     "my-lib",
     "my-app",
 ]
+
+[tool.uv.sources]
+my-app = { workspace = true }
