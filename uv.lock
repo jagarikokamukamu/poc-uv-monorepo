@@ -1,0 +1,31 @@
+version = 1
+revision = 3
+requires-python = ">=3.14"
+
+[manifest]
+members = [
+    "my-app",
+    "my-lib",
+    "my-project",
+]
+
+[[package]]
+name = "my-app"
+version = "0.1.0"
+source = { editable = "my-app" }
+dependencies = [
+    { name = "my-lib" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "my-lib", editable = "my-lib" }]
+
+[[package]]
+name = "my-lib"
+version = "0.1.0"
+source = { editable = "my-lib" }
+
+[[package]]
+name = "my-project"
+version = "0.1.0"
+source = { virtual = "." }
