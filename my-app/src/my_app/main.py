@@ -3,7 +3,9 @@ from my_lib.config import load_config
 from my_lib.logic import create_message
 
 # メインのアプリ（ルートコマンド）
-app = typer.Typer(help="My awesome UV CLI tool.", add_completion=False)
+app = typer.Typer(
+    help="指定した名前に挨拶する。", add_completion=False, invoke_without_command=True
+)
 
 # サブコマンドのグループ（userコマンド用）
 user_app = typer.Typer(help="ユーザー関連の操作を行います。")
@@ -12,15 +14,21 @@ user_app = typer.Typer(help="ユーザー関連の操作を行います。")
 app.add_typer(user_app, name="user")
 
 
-@app.command()
-def greet(
+@app.callback()
+def main(
+    ctx: typer.Context,
     name: str = typer.Option(None, help="挨拶したい相手の名前"),
-    config: str = typer.Option("config.yaml", help="設定ファイルのパス"),
+    config: str = typer.Option("config.yaml", help="設定ファイルのパス")
 ):
-    """メイン機能：指定した名前に挨拶する"""
-    cfg = load_config(config)
-    final_name = name or cfg.get("default_name", "User")
-    typer.echo(create_message(final_name))
+    """My-app のメインエントリポイント。
+
+    サブコマンドが指定されない場合、挨拶処理を実行します。
+    """
+    # サブコマンドが指定されていないか確認
+    if ctx.invoked_subcommand is None:
+        cfg = load_config(config)
+        final_name = name or cfg.get("default_name", "User")
+        typer.echo(create_message(final_name))
 
 
 @user_app.command()
