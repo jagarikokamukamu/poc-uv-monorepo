@@ -6,7 +6,7 @@ requires-python = ">=3.14"
 members = [
     "my-app",
     "my-lib",
-    "my-project",
+    "poc-uv-monorepo",
 ]
 
 [[package]]
@@ -87,7 +87,7 @@ dependencies = [
 requires-dist = [{ name = "pyyaml", specifier = ">=6.0.3" }]
 
 [[package]]
-name = "my-project"
+name = "poc-uv-monorepo"
 version = "0.1.0"
 source = { virtual = "." }
 dependencies = [
