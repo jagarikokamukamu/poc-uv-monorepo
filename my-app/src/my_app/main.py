@@ -3,9 +3,7 @@ from my_lib.config import load_config
 from my_lib.logic import create_message
 
 # メインのアプリ（ルートコマンド）
-app = typer.Typer(
-    help="指定した名前に挨拶する。", add_completion=False, invoke_without_command=True
-)
+app = typer.Typer(help="my-appは指定した名前に挨拶するツールです。", add_completion=False)
 
 # サブコマンドのグループ（userコマンド用）
 user_app = typer.Typer(help="ユーザー関連の操作を行います。")
@@ -14,16 +12,13 @@ user_app = typer.Typer(help="ユーザー関連の操作を行います。")
 app.add_typer(user_app, name="user")
 
 
-@app.callback()
-def main(
+@app.command()
+def greet(
     ctx: typer.Context,
     name: str = typer.Option(None, help="挨拶したい相手の名前"),
     config: str = typer.Option("config.yaml", help="設定ファイルのパス")
 ):
-    """My-app のメインエントリポイント。
-
-    サブコマンドが指定されない場合、挨拶処理を実行します。
-    """
+    """指定した名前に挨拶します。"""
     # サブコマンドが指定されていないか確認
     if ctx.invoked_subcommand is None:
         cfg = load_config(config)
