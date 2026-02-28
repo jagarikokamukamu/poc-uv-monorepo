@@ -1,23 +1,39 @@
-# my-app/src/my_app/main.py
 import typer
-from my_lib.config import load_config  # 設定読み込みを追加
+from my_lib.config import load_config
 from my_lib.logic import create_message
 
-app = typer.Typer(help="Configurable UV CLI tool.", add_completion=False)
+# メインのアプリ（ルートコマンド）
+app = typer.Typer(help="My awesome UV CLI tool.", add_completion=False)
+
+# サブコマンドのグループ（userコマンド用）
+user_app = typer.Typer(help="ユーザー関連の操作を行います。")
+
+# メインアプリに「user」グループを登録
+app.add_typer(user_app, name="user")
 
 
 @app.command()
 def greet(
-    name: str = typer.Option(None, help="名前（未指定なら設定ファイルから読み込み）"),
+    name: str = typer.Option(None, help="挨拶したい相手の名前"),
     config: str = typer.Option("config.yaml", help="設定ファイルのパス"),
 ):
-    # 1. 設定ファイルを読み込む
+    """メイン機能：指定した名前に挨拶する"""
     cfg = load_config(config)
-
-    # 2. 引数がなければ設定ファイルの値を使う
     final_name = name or cfg.get("default_name", "User")
-    final_shout = cfg.get("shout", False)
+    typer.echo(create_message(final_name))
 
-    # 3. ロジック実行
-    result = create_message(final_name, shout=final_shout)
-    typer.echo(result)
+
+@user_app.command()
+def add(username: str):
+    """ユーザーを追加する"""
+    typer.echo(f"ユーザー '{username}' を追加しました！（嘘）")
+
+
+@user_app.command()
+def list():
+    """ユーザー一覧を表示する"""
+    typer.echo("登録ユーザー: Alice, Bob, Charlie")
+
+
+if __name__ == "__main__":
+    app()
