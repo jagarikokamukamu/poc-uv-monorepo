@@ -13,9 +13,6 @@ plugins:
   - mkdocstrings:
       handlers:
         python:
-          paths:
-            - my-app/src  # ソースの場所をプロジェクトに合わせて調整
-            - my-lib/src
           options:
             show_root_heading: true
             show_source: true
