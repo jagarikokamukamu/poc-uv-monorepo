@@ -25,3 +25,9 @@ ignore = [
     "D401",
     "D403",
 ]
+
+[dependency-groups]
+dev = [
+    "docstring-parser>=0.17.0",
+    "pdoc>=16.0.0",
+]
