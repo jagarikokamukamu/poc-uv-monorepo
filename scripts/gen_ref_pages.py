@@ -1,18 +1,18 @@
+import tomllib
 from pathlib import Path
 import mkdocs_gen_files
 import yaml
 
-# 対象とするプロジェクトディレクトリ
-with open("mkdocs.yml", "r", encoding="utf-8") as f:
-    config = yaml.safe_load(f)
+# ルートの pyproject.toml を読み込む
+with open("pyproject.toml", "rb") as f:
+    config = tomllib.load(f)
 
-# pluginsの中から gen-files の設定を探す
-gen_files_config = next(p for p in config["plugins"] if isinstance(p, dict) and "gen-files" in p)["gen-files"]
-projects = gen_files_config["project_paths"]
+# uvのワークスペースメンバーを取得
+workspace_members = config.get("tool", {}).get("uv", {}).get("workspace", {}).get("members", [])
 
 nav = mkdocs_gen_files.Nav()
 
-for project in projects:
+for project in workspace_members:
     # 構造: project/src/package/*.py を想定
     src_path = Path(project) / "src"
     
