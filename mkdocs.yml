@@ -1,0 +1,21 @@
+site_name: My Monorepo Docs
+
+plugins:
+  - search
+  - gen-files:
+      scripts:
+        - scripts/gen_ref_pages.py  # 後述するスクリプトを指定
+  - literate-nav:
+      nav_file: SUMMARY.md
+  - mkdocstrings:
+      handlers:
+        python:
+          paths:
+            - my-app/src  # ソースの場所をプロジェクトに合わせて調整
+            - my-lib/src
+          options:
+            show_root_heading: true
+            show_source: true
+
+theme:
+  name: material # おすすめ
