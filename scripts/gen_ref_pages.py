@@ -1,10 +1,16 @@
 from pathlib import Path
 import mkdocs_gen_files
-
-nav = mkdocs_gen_files.Nav()
+import yaml
 
 # 対象とするプロジェクトディレクトリ
-projects = ["my-app", "my-lib"]
+with open("mkdocs.yml", "r", encoding="utf-8") as f:
+    config = yaml.safe_load(f)
+
+# pluginsの中から gen-files の設定を探す
+gen_files_config = next(p for p in config["plugins"] if isinstance(p, dict) and "gen-files" in p)["gen-files"]
+projects = gen_files_config["project_paths"]
+
+nav = mkdocs_gen_files.Nav()
 
 for project in projects:
     # 構造: project/src/package/*.py を想定
@@ -35,7 +41,7 @@ for project in projects:
         elif parts[-1] == "__main__":
             continue
         
-        if not parts: # 空のリスト（ルートの__init__など）対策
+        if not parts:  # 空のリスト（ルートの__init__など）対策
             continue
 
         # ナビゲーションへの登録
